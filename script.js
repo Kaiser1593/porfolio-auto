@@ -1,7 +1,3 @@
-if (typeof emailjs !== "undefined") {
-  emailjs.init("zGg6PSsNVbHjx1E6U");
-}
-
 const form = document.getElementById("contact-form");
 const message = document.getElementById("form-message");
 
@@ -15,45 +11,24 @@ if (form) {
       return;
     }
 
-    if (typeof emailjs === "undefined") {
-      message.textContent = "Service d'envoi indisponible pour le moment, réessayez plus tard.";
-      message.style.color = "#e57373";
-      return;
-    }
+    const body = new URLSearchParams(new FormData(form)).toString();
 
-    const full = document.getElementById("message-full");
-    if (full) {
-      const val = (n) => (form.elements[n] ? form.elements[n].value.trim() : "");
-      const checked = (n) =>
-        Array.from(form.querySelectorAll(`input[name="${n}"]:checked`)).map((c) => c.value).join(", ");
-      full.value = [
-        `Type de projet : ${val("project_type")}`,
-        `Budget : ${val("budget")}`,
-        `Délai : ${val("deadline")}`,
-        `Téléphone : ${val("phone") || "—"}`,
-        `Activité / structure : ${val("organization") || "—"}`,
-        `Site existant : ${val("existing_site") || "—"}`,
-        `Fonctionnalités : ${checked("features") || "—"}`,
-        `Contenus disponibles : ${checked("assets") || "—"}`,
-        `\nDescription :\n${val("description")}`,
-        `\nPages envisagées :\n${val("pages") || "—"}`,
-        `\nInspirations :\n${val("references") || "—"}`,
-        `\nRemarques :\n${val("notes") || "—"}`,
-      ].join("\n");
-    }
-
-    emailjs.sendForm("service_fube5n4", "template_portfolio", this)
-      .then(() => {
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Statut ${response.status}`);
         message.textContent = "Message envoyé avec succès !";
         message.style.color = "#4fd1c5";
         form.reset();
         message.scrollIntoView({ behavior: "smooth", block: "center" });
       })
       .catch((error) => {
-        const detail = error && error.text ? ` (${error.text})` : "";
-        message.textContent = "Erreur lors de l'envoi, réessayez plus tard." + detail;
+        message.textContent = "Erreur lors de l'envoi, réessayez plus tard.";
         message.style.color = "#e57373";
-        console.error("Erreur EmailJS :", error);
+        console.error("Erreur d'envoi du formulaire :", error);
       });
   });
 }
