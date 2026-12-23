@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kaiser1593.github.io/porfolio-auto/sitemap.xml
+Sitemap: https://kpwebcraft.fr/sitemap.xml
