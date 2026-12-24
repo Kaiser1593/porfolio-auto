@@ -1,0 +1,182 @@
+/* Ouverture animée de l'accueil (voir intro.js) */
+.intro-screen {
+  display: none;
+}
+
+html.intro {
+  overflow: hidden;
+}
+
+html.intro .navbar {
+  opacity: 0;
+}
+
+html.intro #cookie-banner {
+  visibility: hidden;
+}
+
+html.intro main {
+  position: relative;
+  z-index: 1001;
+  background: var(--fondu) 0 0 / 100% 100vh no-repeat, var(--hexagones), var(--bg);
+  transform: translateY(100vh);
+  transform-origin: 50% 50vh;
+  clip-path: inset(0 0 calc(100% - 100vh) 0);
+}
+
+html.intro .intro-screen {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  background: #07090d;
+}
+
+.intro-board {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 40vmin) 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 40px clamp(20px, 4vw, 64px);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.intro-col {
+  display: grid;
+  gap: 32px;
+}
+
+.intro-col p {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.intro-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.intro-col li {
+  opacity: 0;
+}
+
+.intro-status li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.intro-status p {
+  text-align: right;
+}
+
+.intro-status li::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.intro-status li.on::after {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.intro-core {
+  position: relative;
+  text-align: center;
+}
+
+.intro-core svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.intro-count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -34px;
+  margin: 0;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #061313;
+  clip-path: inset(0 100% 0 0);
+}
+
+.intro-panel svg {
+  width: clamp(96px, 16vmin, 150px);
+}
+
+.intro-kp {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .intro-board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    gap: 20px;
+    padding: 28px 20px;
+    font-size: 0.72rem;
+  }
+
+  .intro-col {
+    width: 100%;
+  }
+
+  .intro-col > div + div {
+    display: none;
+  }
+
+  .intro-core {
+    width: min(56vw, 34vh);
+  }
+}
+
+.intro-draw {
+  stroke-dasharray: 1;
+}
+
+.intro-ring {
+  transform-origin: 100px 100px;
+}
+
+/* Téléphone à l'horizontale : pas la place pour les listes */
+@media (max-height: 520px) {
+  .intro-board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .intro-col {
+    display: none;
+  }
+
+  .intro-core {
+    width: 56vh;
+  }
+}

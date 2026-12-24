@@ -90,11 +90,12 @@ if (sections.length && "IntersectionObserver" in window) {
   sections.forEach((section) => observer.observe(section));
 }
 
-const groupSelectors = [".cards", ".process-grid", ".faq-list"];
+const groupSelectors = [".cards", ".faq-list"];
 const revealTargets = [];
 
 document.querySelectorAll(".section").forEach((section) => {
   Array.from(section.children).forEach((child) => {
+    if (child.matches(".process-grid")) return; // animée à part, voir plus bas
     if (groupSelectors.some((sel) => child.matches(sel))) {
       Array.from(child.children).forEach((item) => revealTargets.push(item));
     } else {
@@ -123,6 +124,34 @@ if (revealTargets.length && "IntersectionObserver" in window) {
   );
 
   revealTargets.forEach((el) => revealObserver.observe(el));
+}
+
+/* Méthode : les étapes s'allument l'une après l'autre */
+const processGrid = document.querySelector(".process-grid");
+
+if (
+  processGrid &&
+  "IntersectionObserver" in window &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  processGrid.classList.add("process-anim");
+  let nextStart = 0;
+
+  const processObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const now = performance.now();
+        const start = Math.max(now, nextStart);
+        nextStart = start + 650;
+        setTimeout(() => entry.target.classList.add("on"), start - now);
+        processObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  Array.from(processGrid.children).forEach((step) => processObserver.observe(step));
 }
 
 /* Consentement aux cookies */
