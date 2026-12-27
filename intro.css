@@ -11,10 +11,6 @@ html.intro .navbar {
   opacity: 0;
 }
 
-html.intro #cookie-banner {
-  visibility: hidden;
-}
-
 html.intro main {
   position: relative;
   z-index: 1001;

@@ -1,0 +1,9 @@
+# En-têtes de sécurité, lus par Netlify à chaque mise en ligne.
+# Pour utiliser un nouveau service externe (statistiques, vidéo, carte…),
+# il faut ajouter son adresse dans Content-Security-Policy, sinon il sera bloqué.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.simpleicons.org; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

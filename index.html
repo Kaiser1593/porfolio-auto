@@ -13,7 +13,10 @@
   <meta property="og:site_name" content="KP WebCraft" />
   <meta property="og:title" content="KP WebCraft — Développeur Web Freelance" />
   <meta property="og:description" content="KP WebCraft : développement et maintenance d'applications web sur mesure par Kaïs Padrines, développeur freelance." />
-  <meta property="og:image" content="https://kpwebcraft.fr/image/kp-512.png" />
+  <meta property="og:image" content="https://kpwebcraft.fr/image/partage.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="KP WebCraft : sites et applications web sur mesure" />
   <meta property="og:url" content="https://kpwebcraft.fr/" />
   <meta property="og:locale" content="fr_FR" />
 
@@ -21,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="KP WebCraft — Développeur Web Freelance" />
   <meta name="twitter:description" content="KP WebCraft : développement et maintenance d'applications web sur mesure par Kaïs Padrines, développeur freelance." />
-  <meta name="twitter:image" content="https://kpwebcraft.fr/image/kp-512.png" />
+  <meta name="twitter:image" content="https://kpwebcraft.fr/image/partage.jpg" />
 
   <!-- Favicons -->
   <link rel="icon" href="favicon.ico?v=4" sizes="any" />
@@ -50,19 +53,9 @@
   }
   </script>
 
-  <script>
-    // Ouverture animée : une fois par visite, jamais si l'utilisateur limite les animations
-    (function () {
-      var root = document.documentElement, replay = /[?&]intro\b/.test(location.search), seen = false;
-      try { seen = sessionStorage.getItem("kp-intro"); sessionStorage.setItem("kp-intro", "1"); } catch (e) { seen = true; }
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches || (!replay && (seen || location.hash))) return;
-      root.classList.add("intro");
-      // Sécurité : si intro.js ne se charge pas, la page s'affiche quand même
-      setTimeout(function () { root.classList.remove("intro"); }, 9000);
-    })();
-  </script>
-  <link rel="stylesheet" href="styles.css?v=10" />
-  <link rel="stylesheet" href="intro.css?v=4" />
+  <script src="intro-init.js?v=1"></script>
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="intro.css?v=5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -378,7 +371,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
-          <p class="faq-answer">Un devis détaillé est transmis avant tout démarrage, avec les modalités de paiement précisées dessus. Rien n'est facturé sans validation préalable de votre part.</p>
+          <p class="faq-answer">Vous recevez d'abord un devis détaillé et gratuit. Une fois le devis accepté, un acompte est à régler au début de la création de votre projet. Le montant de l'acompte et les modalités de paiement du solde sont indiqués dans le devis.</p>
         </details>
 
         <details class="faq-item">
@@ -471,13 +464,13 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 KP WebCraft — développeur web freelance · <a href="cookies.html">Cookies</a></p>
+        <p>© 2026 KP WebCraft — développeur web freelance · <a href="confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a></p>
         <p>Auto-entreprise en cours de création — mentions légales complètes à venir.</p>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
   <script src="intro.js?v=1"></script>
 
   <!-- TODO: créer un compte gratuit sur goatcounter.com, puis remplacer TONCODE ci-dessous

@@ -93,7 +93,7 @@ if (sections.length && "IntersectionObserver" in window) {
 const groupSelectors = [".cards", ".faq-list"];
 const revealTargets = [];
 
-document.querySelectorAll(".section").forEach((section) => {
+document.querySelectorAll(".section:not(.legal-page)").forEach((section) => {
   Array.from(section.children).forEach((child) => {
     if (child.matches(".process-grid")) return; // animée à part, voir plus bas
     if (groupSelectors.some((sel) => child.matches(sel))) {
@@ -152,65 +152,4 @@ if (
   );
 
   Array.from(processGrid.children).forEach((step) => processObserver.observe(step));
-}
-
-/* Consentement aux cookies */
-const CONSENT_KEY = "kp-cookie-consent";
-
-const readConsent = () => {
-  try {
-    return localStorage.getItem(CONSENT_KEY);
-  } catch (e) {
-    return null;
-  }
-};
-
-const loadOptionalServices = () => {
-  // TODO: charger ici le script de statistiques (ex. GoatCounter) une fois activé.
-};
-
-const updateConsentStatus = () => {
-  const label = document.getElementById("cookie-status");
-  if (!label) return;
-  const value = readConsent();
-  label.textContent =
-    value === "accepted" ? "cookies optionnels acceptés" :
-    value === "refused" ? "cookies optionnels refusés" : "non défini";
-};
-
-const setConsent = (value) => {
-  try {
-    localStorage.setItem(CONSENT_KEY, value);
-  } catch (e) {
-    /* stockage indisponible : le choix ne sera pas mémorisé */
-  }
-  const banner = document.getElementById("cookie-banner");
-  if (banner) banner.remove();
-  if (value === "accepted") loadOptionalServices();
-  updateConsentStatus();
-};
-
-if (readConsent() === "accepted") loadOptionalServices();
-updateConsentStatus();
-
-document.querySelectorAll("[data-cookie-choice]").forEach((btn) => {
-  btn.addEventListener("click", () => setConsent(btn.dataset.cookieChoice));
-});
-
-if (!readConsent() && !document.querySelector(".legal-page")) {
-  const banner = document.createElement("div");
-  banner.id = "cookie-banner";
-  banner.setAttribute("role", "dialog");
-  banner.setAttribute("aria-label", "Autorisation des cookies");
-  banner.innerHTML =
-    '<p>Ce site peut utiliser des cookies optionnels de mesure d\'audience. Vous pouvez les accepter ou les refuser, ' +
-    'et modifier votre choix à tout moment. <a href="cookies.html">En savoir plus</a></p>' +
-    '<div class="cookie-actions">' +
-    '<button type="button" class="btn btn-ghost" data-choice="refused">Refuser</button>' +
-    '<button type="button" class="btn btn-primary" data-choice="accepted">Accepter</button>' +
-    "</div>";
-  banner.querySelectorAll("[data-choice]").forEach((btn) => {
-    btn.addEventListener("click", () => setConsent(btn.dataset.choice));
-  });
-  document.body.appendChild(banner);
 }
